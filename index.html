@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="my">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For My Love ❤️</title>
 
 <style>
+
 *{
 margin:0;
 padding:0;
@@ -14,199 +15,310 @@ font-family:Arial,sans-serif;
 }
 
 body{
-background:#ffd6e7;
+width:100%;
+height:100vh;
 display:flex;
 justify-content:center;
 align-items:center;
-height:100vh;
+background:#ffd6e7;
 overflow:hidden;
 }
 
-.box{
-text-align:center;
+.container{
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
 padding:20px;
+}
+
+.card{
+width:380px;
+max-width:95%;
+background:#fff;
+border-radius:25px;
+padding:25px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,.15);
 }
 
 img{
 width:220px;
-height:auto;
-margin-bottom:20px;
+transition:.4s;
 }
 
-h2{
-color:#ff0066;
-margin-bottom:20px;
+h1{
+margin-top:18px;
+font-size:30px;
+line-height:1.5;
+color:#ff2d75;
+}
+
+p{
+margin-top:15px;
+font-size:18px;
+color:#666;
+}
+  .btns{
+margin-top:25px;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:15px;
+position:relative;
 }
 
 button{
-padding:12px 28px;
-font-size:20px;
 border:none;
-border-radius:10px;
+border-radius:12px;
+padding:15px 28px;
+font-size:20px;
+font-weight:bold;
 cursor:pointer;
-margin:10px;
-transition:.3s;
+transition:all .35s ease;
+color:#fff;
 }
 
 #yes{
-background:#00c853;
-color:#fff;
+background:#ff4d88;
+z-index:2;
+position:relative;
 }
 
 #no{
-background:#ff1744;
-color:#fff;
+background:#666;
+z-index:3;
+position:relative;
+}
+
+@media(max-width:600px){
+
+.card{
+width:95%;
+}
+
+img{
+width:180px;
+}
+
+h1{
+font-size:24px;
+}
+
+button{
+font-size:18px;
+padding:14px 22px;
+}
+
+}
+  @keyframes pop{
+
+0%{
+transform:scale(.95);
+}
+
+50%{
+transform:scale(1.05);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+.pop{
+animation:pop .3s;
 }
 
 </style>
+
 </head>
+
 <body>
 
-<div class="box">
+<div class="container">
+
+<div class="card">
 
 <img id="sticker" src="sticker1.gif">
 
-<h2 id="text">
-မမရေ စိတ်ကောက်နေတာလား 🥺
-</h2>
+<h1 id="title">
 
-<button id="yes">YES ❤️</button>
-<button id="no">NO 💔</button>
+မမရေ 🥺❤️<br>
+မောင့်ကို စိတ်ကောက်နေတာလား ဟင်😭
+
+</h1>
+
+<p id="text">
+
+မကောက်တော့ဘူး မလားဟင်😞
+
+</p>
+
+<div class="btns">
+
+<button id="yes">
+
+မကောက်တော့ဘူး ❤️
+
+</button>
+
+<button id="no">
+
+ကောက်နေသေးတယ် 😒
+
+</button>
+
+</div>
+
+</div>
 
 </div>
 
 <script>
+  const yesBtn=document.getElementById("yes");
+const noBtn=document.getElementById("no");
+
+const title=document.getElementById("title");
+const text=document.getElementById("text");
+const sticker=document.getElementById("sticker");
 
 let step=0;
-let yes=document.getElementById("yes");
-let no=document.getElementById("no");
-let text=document.getElementById("text");
-let sticker=document.getElementById("sticker");
 
-let yesSize=20;
-  const pages = [
+const totalSteps=5;
+
+const story=[
+
 {
-text:"မမရေ စိတ်ကောက်နေတာလား 🥺",
-sticker:"sticker1.gif"
+title:"​ေမာင်​ေလးဒီတ​ေယာက်ရှိတာက်ု🥺",
+text:"မကောက်တော့နဲ့နော် ❤️",
+gif:"sticker2.gif"
 },
+
 {
-text:"ဘာလို့ စိတ်ကောက်နေတာလဲ 🥺",
-sticker:"sticker2.gif"
+title:"မောင်က ချစ်တယ်လေ ❤️",
+text:"",
+gif:"sticker3.gif"
 },
+
 {
-text:"မောင်ကို မချစ်တော့ဘူးမလား မမ 💔",
-sticker:"sticker3.gif"
+title:"မမက မချစ်တော့လို့ ကောက်နေတာမလား 😭",
+text:"",
+gif:"sticker4.gif"
 },
+
 {
-text:"သိလိုက်ပါပြီ... မမက အသစ်ရနေတာ 😔",
-sticker:"sticker4.gif"
+title:"သိလိုက်ပါပြီ😞... မမက အသစ်ရနေလို့ မောင့်ကို စိတ်ကောက်ပြနေတာကို 😢",
+text:"",
+gif:"sticker5.gif"
 },
+
 {
-text:"မောင်ကို ထားခဲ့တော့မယ်ပေါ့ 😢",
-sticker:"sticker5.gif"
-},
-{
-text:"မမက လုပ်ရက်တယ်ဗျာ... 💔",
-sticker:"sticker6.gif"
+title:"​ေမာင့်ကို ချစ်ရင် စိတ်​ေကာက်​​ေ​ြပ​ေတာ့​ေနာ် 🥺❤️",
+text:"",
+gif:"sticker6.gif"
 }
-];
 
-no.onclick=function(){
+];
+  noBtn.onclick=function(){
+
+if(step<story.length){
+
+title.innerHTML=story[step].title;
+text.innerHTML=story[step].text;
+sticker.src=story[step].gif;
 
 step++;
 
-if(step>=pages.length){
-step=pages.length-1;
+const percent=(step/totalSteps);
+
+yesBtn.style.width=(120+percent*(window.innerWidth-160))+"px";
+yesBtn.style.height=(55+percent*(window.innerHeight-120))+"px";
+yesBtn.style.fontSize=(20+percent*26)+"px";
+
+yesBtn.classList.add("pop");
+
+setTimeout(function(){
+
+yesBtn.classList.remove("pop");
+
+},300);
+
+if(step===totalSteps){
+
+yesBtn.style.position="fixed";
+yesBtn.style.left="0";
+yesBtn.style.top="0";
+yesBtn.style.width="100vw";
+yesBtn.style.height="100vh";
+yesBtn.style.borderRadius="0";
+yesBtn.style.zIndex="9999";
+yesBtn.style.fontSize="50px";
+
 }
 
-text.innerHTML=pages[step].text;
-sticker.src=pages[step].sticker;
-
-yesSize+=8;
-yes.style.fontSize=yesSize+"px";
-yes.style.padding=(12+step*5)+"px "+(28+step*8)+"px";
+}
 
 };
-  yes.onclick = function(){
+  yesBtn.onclick=function(){
 
-document.body.innerHTML = `
+document.body.innerHTML=`
 
 <div style="
+
+width:100%;
+height:100vh;
+
 display:flex;
 justify-content:center;
 align-items:center;
 flex-direction:column;
-height:100vh;
+
 background:#ffd6e7;
+
 text-align:center;
+
+padding:20px;
+
 ">
 
-<img src="love.gif" width="250">
+<img src="sticker7.gif"
+
+style="width:260px;">
 
 <h1 style="
-color:#ff0066;
-font-size:38px;
-margin:20px;
+
+color:#ff2d75;
+
+font-size:34px;
+
+line-height:1.8;
+
 ">
-ဝမ်းသာလိုက်တာ မမရာ 🥹❤️
+
+အာဘွား သဲသဲလေး 😘❤️
+
+<br><br>
+
+အာ့ကြောင့် သဲလေးက
+
+ချစ်ဖို့ကောင်းတာ 💕
+
+<br><br>
+
+အာဘွား မွစ်ိမွစ်ိ 😘💋
+
 </h1>
-
-<p style="
-font-size:24px;
-color:#444;
-">
-မောင်က မမကို အရမ်းချစ်တယ်နော် 💖
-</p>
-
-<div id="hearts"></div>
 
 </div>
 
 `;
 
-setInterval(function(){
-
-let heart=document.createElement("div");
-
-heart.innerHTML="❤️";
-
-heart.style.position="fixed";
-heart.style.left=Math.random()*100+"vw";
-heart.style.top="100vh";
-heart.style.fontSize=(20+Math.random()*30)+"px";
-heart.style.animation="fly 4s linear";
-
-document.body.appendChild(heart);
-
-setTimeout(()=>{
-heart.remove();
-},4000);
-
-},300);
-
 };
-  const style=document.createElement("style");
 
-style.innerHTML=`
-
-@keyframes fly{
-
-0%{
-transform:translateY(0);
-opacity:1;
-}
-
-100%{
-transform:translateY(-120vh);
-opacity:0;
-}
-
-}
-
-`;
-
-document.head.appendChild(style);
-  </script>
+</script>
 
 </body>
+
 </html>
